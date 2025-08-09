@@ -1,0 +1,35 @@
+// auto_vote.js
+(function() {
+    const buttons = document.querySelectorAll('button[data-sentry-component="BullpostVoteButton"]');
+
+    if (!buttons.length) {
+        console.log("❌ Không tìm thấy nút nào.");
+        return;
+    }
+
+    console.log(`🔍 Tìm thấy ${buttons.length} nút. Bắt đầu click...`);
+
+    let index = 0;
+
+    function clickNext() {
+        if (index >= buttons.length) {
+            console.log("🎯 Hoàn thành!");
+            return;
+        }
+
+        const button = buttons[index];
+        button.scrollIntoView({ behavior: "smooth", block: "center" });
+
+        const delay = Math.random() * 1000 + 1000; // 1–2 giây
+        console.log(`⏳ Nút ${index + 1}/${buttons.length} - chờ ${(delay / 1000).toFixed(2)} giây...`);
+
+        setTimeout(() => {
+            button.click();
+            console.log(`✅ Đã click nút ${index + 1}`);
+            index++;
+            clickNext();
+        }, delay);
+    }
+
+    clickNext();
+})();
